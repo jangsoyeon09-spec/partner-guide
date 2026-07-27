@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>[위시켓] 미팅 후 가이드 (파트너 버전) · 위시켓</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" />
+<link rel="stylesheet" as="style" crossorigin
+      href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+<style>
+  :root{
+    --font:"Pretendard Variable",Pretendard,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    /* light */
+    --bg:#f6f7fb; --bg2:#eef1f8; --surface:#ffffff; --surface-2:#f8fafc;
+    --text:#0f172a; --text-2:#475569; --text-3:#94a3b8;
+    --border:#e8ecf3; --border-strong:#dbe1ea;
+    --shadow-sm:0 1px 2px rgba(15,23,42,.04),0 1px 3px rgba(15,23,42,.06);
+    --shadow-md:0 4px 16px -4px rgba(15,23,42,.10),0 2px 6px -2px rgba(15,23,42,.06);
+    --shadow-lg:0 18px 50px -12px rgba(15,23,42,.18);
+    --ring:rgba(37,99,235,.14);
+    /* section accents */
+    --c1:#3b82f6; --c1d:#2563eb; --c1s:rgba(59,130,246,.10);
+    --c2:#8b5cf6; --c2d:#7c3aed; --c2s:rgba(139,92,246,.10);
+    --c3:#14b8a6; --c3d:#0d9488; --c3s:rgba(20,184,166,.10);
+    --c4:#f97316; --c4d:#ea580c; --c4s:rgba(249,115,22,.10);
+    --c5:#ec4899; --c5d:#db2777; --c5s:rgba(236,72,153,.10);
+    --tip-bg:#fffbeb; --tip-bd:#fcd34d; --tip-tx:#92400e;
+    --todo-bg:#fef2f2; --todo-bd:#fca5a5; --todo-tx:#b91c1c;
+  }
+  :root[data-theme="dark"]{
+    --bg:#0b0f17; --bg2:#0d1320; --surface:#141a26; --surface-2:#1a2230;
+    --text:#e8edf5; --text-2:#a5b1c2; --text-3:#6b7789;
+    --border:#232c3b; --border-strong:#2c3749;
+    --shadow-sm:0 1px 2px rgba(0,0,0,.4);
+    --shadow-md:0 6px 20px -6px rgba(0,0,0,.55);
+    --shadow-lg:0 24px 60px -16px rgba(0,0,0,.7);
+    --ring:rgba(96,165,250,.22);
+    --c1:#60a5fa; --c1d:#93c5fd; --c1s:rgba(96,165,250,.14);
+    --c2:#a78bfa; --c2d:#c4b5fd; --c2s:rgba(167,139,250,.14);
+    --c3:#2dd4bf; --c3d:#5eead4; --c3s:rgba(45,212,191,.14);
+    --c4:#fb923c; --c4d:#fdba74; --c4s:rgba(251,146,60,.14);
+    --c5:#f472b6; --c5d:#f9a8d4; --c5s:rgba(244,114,182,.14);
+    --tip-bg:rgba(250,204,21,.08); --tip-bd:rgba(250,204,21,.35); --tip-tx:#fcd34d;
+    --todo-bg:rgba(248,113,113,.08); --todo-bd:rgba(248,113,113,.4); --todo-tx:#fca5a5;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text); font-family:var(--font);
+    line-height:1.72; -webkit-font-smoothing:antialiased; letter-spacing:-.01em;
+    transition:background .3s ease,color .3s ease;
+  }
+  /* scroll progress */
+  #progress{position:fixed; top:0; left:0; height:3px; width:0%;
+    background:linear-gradient(90deg,var(--c1),var(--c2),var(--c3),var(--c4),var(--c5));
+    z-index:100; transition:width .1s linear}
+  /* top bar */
+  .topbar{position:sticky; top:0; z-index:50; backdrop-filter:saturate(180%) blur(14px);
+    background:color-mix(in srgb,var(--bg) 78%,transparent);
+    border-bottom:1px solid var(--border);}
+  .topbar-in{max-width:860px; margin:0 auto; padding:12px 20px; display:flex; align-items:center; gap:12px}
+  .brand{display:flex; align-items:center; gap:9px; font-weight:800; font-size:16px; letter-spacing:-.02em}
+  .brand .dot{width:22px; height:22px; border-radius:7px; display:grid; place-items:center; color:#fff; font-size:13px;
+    background:linear-gradient(135deg,var(--c1),var(--c2)); box-shadow:var(--shadow-sm)}
+  .brand small{color:var(--text-3); font-weight:600; font-size:12px}
+  .spacer{flex:1}
+  .theme-btn{width:38px; height:38px; border-radius:11px; border:1px solid var(--border); background:var(--surface);
+    color:var(--text-2); cursor:pointer; font-size:17px; display:grid; place-items:center; transition:.18s; box-shadow:var(--shadow-sm)}
+  .theme-btn:hover{color:var(--text); border-color:var(--border-strong); transform:translateY(-1px)}
+
+  .wrap{max-width:860px; margin:0 auto; padding:0 20px 90px}
+
+  /* hero */
+  .hero{position:relative; padding:56px 0 30px; text-align:left; overflow:hidden}
+  .hero::before{content:""; position:absolute; inset:-40% -20% auto -20%; height:520px; z-index:-1;
+    background:
+      radial-gradient(closest-side at 15% 30%,var(--c1s),transparent),
+      radial-gradient(closest-side at 80% 20%,var(--c2s),transparent),
+      radial-gradient(closest-side at 60% 70%,var(--c3s),transparent);
+    filter:blur(6px)}
+  .badge{display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:700; color:var(--c1d);
+    background:var(--c1s); padding:7px 14px; border-radius:999px; border:1px solid color-mix(in srgb,var(--c1) 20%,transparent)}
+  h1{font-size:clamp(30px,6vw,46px); line-height:1.18; margin:20px 0 0; font-weight:800; letter-spacing:-.035em}
+  h1 .grad{background:linear-gradient(120deg,var(--c1d),var(--c2d) 60%,var(--c5d));
+    -webkit-background-clip:text; background-clip:text; color:transparent}
+  .hero .lead{margin:14px 0 0; font-size:17px; color:var(--text-2); max-width:600px}
+  .hero-top{display:grid; grid-template-columns:1fr; gap:24px; align-items:center}
+  .hero-art{justify-self:center; width:100%; max-width:340px}
+  .hero-art svg{width:100%; height:auto; display:block; filter:drop-shadow(0 20px 40px rgba(37,99,235,.14))}
+  @media(min-width:760px){ .hero-top{grid-template-columns:1.2fr .85fr} }
+  @media(max-width:520px){ .hero-art{max-width:250px} }
+
+  .intro{background:var(--surface); border:1px solid var(--border); border-radius:20px;
+    padding:22px 24px; margin:26px 0 0; box-shadow:var(--shadow-md)}
+  .intro p{margin:0 0 7px; font-size:15px} .intro p:first-child{font-weight:700; font-size:15.5px}
+  .intro p:last-child{margin:6px 0 0; color:var(--text-2); font-size:14px}
+  .intro .ico{margin-right:6px}
+  .contact{font-weight:800; color:var(--c1d)}
+
+  /* sticky section nav */
+  .nav{position:sticky; top:63px; z-index:40; margin:26px 0 8px; padding:8px 0;
+    background:color-mix(in srgb,var(--bg) 80%,transparent); backdrop-filter:blur(10px)}
+  .nav-in{display:flex; gap:8px; overflow-x:auto; scrollbar-width:none; padding:2px}
+  .nav-in::-webkit-scrollbar{display:none}
+  .nav a{flex:0 0 auto; text-decoration:none; font-size:13.5px; font-weight:700; color:var(--text-2);
+    padding:8px 14px; border-radius:999px; border:1px solid var(--border); background:var(--surface);
+    white-space:nowrap; transition:.16s; box-shadow:var(--shadow-sm)}
+  .nav a:hover{color:var(--text); transform:translateY(-1px)}
+  .nav a.active{color:#fff; border-color:transparent}
+  .nav a.active[data-c="1"]{background:var(--c1)} .nav a.active[data-c="2"]{background:var(--c2)}
+  .nav a.active[data-c="3"]{background:var(--c3)} .nav a.active[data-c="4"]{background:var(--c4)}
+  .nav a.active[data-c="5"]{background:var(--c5)}
+
+  /* search */
+  .search{position:relative; margin:18px 0 40px}
+  .search input{width:100%; padding:16px 46px 16px 50px; font-size:16px; border-radius:16px;
+    border:1px solid var(--border); background:var(--surface); color:var(--text);
+    box-shadow:var(--shadow-md); outline:none; font-family:inherit; transition:.18s}
+  .search input::placeholder{color:var(--text-3)}
+  .search input:focus{border-color:var(--c1); box-shadow:0 0 0 4px var(--ring),var(--shadow-md)}
+  .search .mag{position:absolute; left:18px; top:50%; transform:translateY(-50%); font-size:18px; opacity:.65}
+  .search .clear{position:absolute; right:12px; top:50%; transform:translateY(-50%); border:none; background:var(--surface-2);
+    color:var(--text-2); width:28px; height:28px; border-radius:8px; cursor:pointer; display:none; font-size:15px}
+  .search .clear.show{display:grid; place-items:center}
+  .noresult{display:none; text-align:center; color:var(--text-2); padding:44px 0; font-size:15px}
+
+  /* sections */
+  section{margin-bottom:46px; scroll-margin-top:120px}
+  .shead{display:flex; align-items:center; gap:15px; margin-bottom:18px}
+  .snum{flex:0 0 auto; width:46px; height:46px; border-radius:15px; display:grid; place-items:center;
+    font-weight:800; font-size:19px; color:#fff; box-shadow:var(--shadow-md)}
+  .stitle h2{font-size:22px; margin:0 0 3px; font-weight:800; letter-spacing:-.03em}
+  .stitle p{margin:0; color:var(--text-2); font-size:14px}
+  #s1 .snum{background:linear-gradient(135deg,var(--c1),color-mix(in srgb,var(--c1) 60%,var(--c2)))} #s1 .stitle h2{color:var(--c1d)}
+  #s2 .snum{background:linear-gradient(135deg,var(--c2),color-mix(in srgb,var(--c2) 60%,var(--c5)))} #s2 .stitle h2{color:var(--c2d)}
+  #s3 .snum{background:linear-gradient(135deg,var(--c3),color-mix(in srgb,var(--c3) 60%,var(--c1)))} #s3 .stitle h2{color:var(--c3d)}
+  #s4 .snum{background:linear-gradient(135deg,var(--c4),color-mix(in srgb,var(--c4) 60%,var(--c5)))} #s4 .stitle h2{color:var(--c4d)}
+  #s5 .snum{background:linear-gradient(135deg,var(--c5),color-mix(in srgb,var(--c5) 60%,var(--c2)))} #s5 .stitle h2{color:var(--c5d)}
+
+  /* accordion */
+  details{background:var(--surface); border:1px solid var(--border); border-radius:16px;
+    margin-bottom:11px; box-shadow:var(--shadow-sm); transition:border-color .2s,box-shadow .2s,transform .2s}
+  details:hover{box-shadow:var(--shadow-md)}
+  summary{list-style:none; cursor:pointer; padding:19px 22px; font-size:16px; font-weight:700;
+    display:flex; align-items:center; gap:13px; user-select:none}
+  summary::-webkit-details-marker{display:none}
+  summary .q{flex:0 0 auto; width:26px; height:26px; border-radius:9px; font-size:13px; font-weight:800;
+    display:grid; place-items:center; color:#fff}
+  summary .qt{flex:1; line-height:1.5}
+  summary .chev{flex:0 0 auto; color:var(--text-3); transition:transform .3s cubic-bezier(.4,0,.2,1); font-size:12px}
+  details[open] summary .chev{transform:rotate(180deg)}
+  #s1 summary .q{background:var(--c1)} #s2 summary .q{background:var(--c2)} #s3 summary .q{background:var(--c3)}
+  #s4 summary .q{background:var(--c4)} #s5 summary .q{background:var(--c5)}
+  #s1 details[open]{border-color:color-mix(in srgb,var(--c1) 45%,var(--border))}
+  #s2 details[open]{border-color:color-mix(in srgb,var(--c2) 45%,var(--border))}
+  #s3 details[open]{border-color:color-mix(in srgb,var(--c3) 45%,var(--border))}
+  #s4 details[open]{border-color:color-mix(in srgb,var(--c4) 45%,var(--border))}
+  #s5 details[open]{border-color:color-mix(in srgb,var(--c5) 45%,var(--border))}
+  /* smooth open/close via grid rows */
+  .answer-wrap{display:grid; grid-template-rows:0fr; transition:grid-template-rows .32s cubic-bezier(.4,0,.2,1)}
+  details[open] .answer-wrap{grid-template-rows:1fr}
+  details[open].closing .answer-wrap{grid-template-rows:0fr}
+  .answer-wrap > .answer{overflow:hidden}
+  .answer{padding:0 22px; font-size:15px; color:var(--text-2)}
+  details[open] .answer{padding-bottom:22px}
+  .answer p{margin:0 0 12px} .answer p:last-child{margin-bottom:0}
+  .answer ul{margin:6px 0 14px; padding-left:20px} .answer li{margin-bottom:6px}
+  .answer strong{color:var(--text); font-weight:700}
+  .answer .pin{background:var(--surface-2); border:1px solid var(--border); border-left:3px solid var(--border-strong);
+    padding:12px 15px; border-radius:11px; margin:11px 0}
+  #s1 .answer .pin{border-left-color:var(--c1)} #s2 .answer .pin{border-left-color:var(--c2)}
+  #s3 .answer .pin{border-left-color:var(--c3)} #s4 .answer .pin{border-left-color:var(--c4)}
+  #s5 .answer .pin{border-left-color:var(--c5)}
+  .answer .tip{background:var(--tip-bg); border:1px solid var(--tip-bd); color:var(--tip-tx);
+    padding:12px 15px; border-radius:11px; margin:11px 0}
+  .answer .tip strong{color:inherit}
+  .answer a.link{color:var(--c1d); font-weight:700; text-decoration:none; border-bottom:1.5px solid currentColor}
+  .todo{background:var(--todo-bg); color:var(--todo-tx); border:1px dashed var(--todo-bd);
+    padding:11px 14px; border-radius:11px; margin:11px 0; font-size:13.5px; font-weight:600}
+
+  /* quick links */
+  .quick{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px}
+  .qcard{display:flex; align-items:center; gap:14px; padding:16px 18px; background:var(--surface);
+    border:1px solid var(--border); border-radius:16px; text-decoration:none; color:var(--text);
+    box-shadow:var(--shadow-sm); transition:.18s; position:relative}
+  .qcard::after{content:"→"; position:absolute; right:16px; color:var(--text-3); transition:.18s; font-weight:800}
+  .qcard:hover{transform:translateY(-3px); box-shadow:var(--shadow-md)}
+  .qcard:hover::after{transform:translateX(4px)}
+  .qcard .qic{flex:0 0 auto; width:46px; height:46px; border-radius:14px; display:grid; place-items:center; font-size:21px}
+  .qcard .qtxt{padding-right:14px}
+  .qcard .qtxt b{display:block; font-size:14.5px; font-weight:800; letter-spacing:-.01em}
+  .qcard .qtxt span{font-size:12.5px; color:var(--text-2)}
+  .qcard.c1 .qic{background:var(--c1s); color:var(--c1d)} .qcard.c1:hover{border-color:color-mix(in srgb,var(--c1) 45%,var(--border))} .qcard.c1:hover::after{color:var(--c1d)}
+  .qcard.c2 .qic{background:var(--c3s); color:var(--c3d)} .qcard.c2:hover{border-color:color-mix(in srgb,var(--c3) 45%,var(--border))} .qcard.c2:hover::after{color:var(--c3d)}
+  .qcard.c3 .qic{background:var(--c4s); color:var(--c4d)} .qcard.c3:hover{border-color:color-mix(in srgb,var(--c4) 45%,var(--border))} .qcard.c3:hover::after{color:var(--c4d)}
+  .qcard.c4 .qic{background:var(--c5s); color:var(--c5d)} .qcard.c4:hover{border-color:color-mix(in srgb,var(--c5) 45%,var(--border))} .qcard.c4:hover::after{color:var(--c5d)}
+
+  footer{text-align:center; color:var(--text-3); font-size:13.5px; margin-top:54px; padding-top:28px;
+    border-top:1px solid var(--border)}
+  footer .big{color:var(--text); font-weight:800; font-size:15px; margin-bottom:7px; letter-spacing:-.02em}
+  footer a{color:var(--text-2); text-decoration:none}
+
+  /* process stepper */
+  .steps{display:flex; align-items:flex-start; margin:26px 0 2px; padding:20px 16px;
+    background:var(--surface); border:1px solid var(--border); border-radius:20px; box-shadow:var(--shadow-md); overflow-x:auto}
+  .step{flex:1 1 0; min-width:76px; display:flex; flex-direction:column; align-items:center; gap:9px;
+    text-decoration:none; position:relative; padding:0 4px}
+  .step-n{width:42px; height:42px; border-radius:50%; display:grid; place-items:center; font-weight:800;
+    color:#fff; font-size:16px; box-shadow:var(--shadow-sm); position:relative; z-index:1; transition:transform .18s}
+  .step:hover .step-n{transform:translateY(-3px)}
+  .step:nth-child(1) .step-n{background:linear-gradient(135deg,var(--c1),var(--c2))}
+  .step:nth-child(2) .step-n{background:linear-gradient(135deg,var(--c2),var(--c3))}
+  .step:nth-child(3) .step-n{background:linear-gradient(135deg,var(--c3),var(--c4))}
+  .step:nth-child(4) .step-n{background:linear-gradient(135deg,var(--c4),var(--c5))}
+  .step-t{font-size:12.5px; font-weight:700; color:var(--text-2); text-align:center; white-space:nowrap}
+  .step:hover .step-t{color:var(--text)}
+  .step:not(:last-child)::after{content:""; position:absolute; top:21px; left:50%; width:100%; height:2px;
+    background:var(--border-strong); z-index:0}
+
+  /* contact CTA */
+  .cta{margin:42px 0 0; padding:28px 26px; border-radius:22px; display:flex; flex-wrap:wrap; gap:18px;
+    align-items:center; justify-content:space-between;
+    background:linear-gradient(135deg,var(--c1s),var(--c2s)); border:1px solid var(--border)}
+  .cta h3{margin:0 0 5px; font-size:19px; font-weight:800; letter-spacing:-.02em}
+  .cta p{margin:0; color:var(--text-2); font-size:14.5px}
+  .cta-btns{display:flex; gap:10px; flex-wrap:wrap}
+  .btn{display:inline-flex; align-items:center; gap:7px; padding:13px 20px; border-radius:13px;
+    font-weight:800; font-size:15px; text-decoration:none; transition:.18s}
+  .btn-primary{background:var(--c1d); color:#fff; box-shadow:var(--shadow-md)}
+  .btn-primary:hover{transform:translateY(-2px)}
+  .btn-ghost{background:var(--surface); color:var(--text); border:1px solid var(--border-strong)}
+  .btn-ghost:hover{transform:translateY(-2px); border-color:var(--c1)}
+
+  /* reveal on load */
+  .reveal{opacity:0; transform:translateY(14px); animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1; transform:none}}
+  @media (prefers-reduced-motion:reduce){.reveal{animation:none; opacity:1; transform:none}
+    *{transition:none !important}}
+  @media(max-width:560px){ .hero{padding:38px 0 20px} .topbar-in{padding:10px 16px} .wrap{padding:0 16px 70px}
+    .nav{top:59px} section{scroll-margin-top:110px} }
+</style>
+</head>
+<body>
+<div id="progress"></div>
+
+<!-- TOP BAR -->
+<div class="topbar">
+  <div class="topbar-in">
+    <span class="brand"><span class="dot">W</span> 위시켓 <small>파트너 가이드</small></span>
+    <span class="spacer"></span>
+    <button class="theme-btn" id="themeBtn" title="라이트/다크 전환" aria-label="테마 전환">🌙</button>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero reveal">
+    <div class="hero-top">
+      <div class="hero-copy">
+        <span class="badge">📘 공식 가이드 · 파트너 버전</span>
+        <h1>미팅 후 가이드<br><span class="grad">파트너를 위한 안내서</span></h1>
+        <p class="lead">미팅 이후 제안 · 계약 · 대금 수령까지, 파트너님이 챙겨야 할 모든 과정을 한 곳에 정리했어요.</p>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg" role="img">
+          <defs>
+            <linearGradient id="gA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--c1)"/><stop offset="1" stop-color="var(--c2)"/>
+            </linearGradient>
+            <linearGradient id="gB" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--c3)"/><stop offset="1" stop-color="var(--c1)"/>
+            </linearGradient>
+            <linearGradient id="gC" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--c4)"/><stop offset="1" stop-color="var(--c5)"/>
+            </linearGradient>
+          </defs>
+          <!-- soft backdrop -->
+          <rect x="40" y="30" width="300" height="280" rx="36" fill="var(--surface-2)"/>
+          <circle cx="330" cy="70" r="52" fill="url(#gA)" opacity=".12"/>
+          <circle cx="70" cy="280" r="40" fill="url(#gC)" opacity=".14"/>
+          <!-- main document card -->
+          <rect x="118" y="78" width="164" height="196" rx="18" fill="var(--surface)" stroke="var(--border)" stroke-width="2"/>
+          <rect x="140" y="104" width="86" height="12" rx="6" fill="url(#gA)"/>
+          <rect x="140" y="132" width="120" height="8" rx="4" fill="var(--border-strong)"/>
+          <rect x="140" y="150" width="104" height="8" rx="4" fill="var(--border-strong)"/>
+          <rect x="140" y="168" width="118" height="8" rx="4" fill="var(--border-strong)"/>
+          <rect x="140" y="186" width="88" height="8" rx="4" fill="var(--border-strong)"/>
+          <!-- check badge on doc -->
+          <circle cx="238" cy="232" r="26" fill="url(#gB)"/>
+          <path d="M227 232 l7 8 l14 -16" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- chat bubble (미팅) -->
+          <g>
+            <rect x="70" y="86" width="86" height="58" rx="16" fill="url(#gA)"/>
+            <path d="M92 144 l0 20 l22 -20 z" fill="url(#gA)"/>
+            <circle cx="98" cy="115" r="5" fill="#fff"/><circle cx="114" cy="115" r="5" fill="#fff"/><circle cx="130" cy="115" r="5" fill="#fff"/>
+          </g>
+          <!-- coin/shield (대금) -->
+          <g>
+            <circle cx="300" cy="150" r="34" fill="url(#gC)"/>
+            <text x="300" y="163" text-anchor="middle" font-size="34" font-weight="800" fill="#fff" font-family="sans-serif">₩</text>
+          </g>
+          <!-- accent dots -->
+          <circle cx="96" cy="228" r="7" fill="url(#gB)"/>
+          <circle cx="312" cy="256" r="9" fill="url(#gA)" opacity=".5"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="intro">
+      <p><span class="ico">ℹ️</span> 미팅 진행하시느라 고생 많으셨습니다.</p>
+      <p>위시켓에서 클라이언트와 미팅을 완료하신 <strong>파트너(작업자)님을 위한 가이드북</strong>입니다. 앞으로의 진행 단계와 위시켓의 지원 사항, 유용한 메뉴들을 한눈에 확인하실 수 있습니다.</p>
+      <p>궁금하신 점이 있으시다면 언제든지 <span class="contact">고객센터(02-6925-4849)</span>로 연락 주세요!</p>
+    </div>
+  </header>
+
+  <!-- PROCESS STEPPER -->
+  <div class="steps reveal" aria-label="진행 단계">
+    <a class="step" href="#s1"><span class="step-n">1</span><span class="step-t">미팅 완료</span></a>
+    <a class="step" href="#s1"><span class="step-n">2</span><span class="step-t">제안·견적</span></a>
+    <a class="step" href="#s2"><span class="step-n">3</span><span class="step-t">계약 체결</span></a>
+    <a class="step" href="#s3"><span class="step-n">4</span><span class="step-t">대금 수령</span></a>
+  </div>
+
+  <!-- SECTION NAV -->
+  <nav class="nav" id="nav">
+    <div class="nav-in">
+      <a href="#s1" data-c="1">🤝 미팅 완료</a>
+      <a href="#s2" data-c="2">📝 계약 진행</a>
+      <a href="#s3" data-c="3">💼 대금 수령</a>
+      <a href="#s4" data-c="4">✨ 예외 상황</a>
+      <a href="#s5" data-c="5">➡️ 바로 찾기</a>
+    </div>
+  </nav>
+
+  <!-- SEARCH -->
+  <div class="search">
+    <span class="mag">🔍</span>
+    <input id="q" type="text" placeholder="궁금한 내용을 검색해 보세요 (예: 대금, 수수료, 검수, NDA)" autocomplete="off" />
+    <button class="clear" id="clearBtn" aria-label="검색어 지우기">✕</button>
+  </div>
+  <div class="noresult" id="noresult">검색 결과가 없어요. 다른 키워드로 검색하거나 고객센터(02-6925-4849)로 문의해 주세요.</div>
+
+  <!-- SECTION 1 -->
+  <section id="s1">
+    <div class="shead">
+      <div class="snum">1</div>
+      <div class="stitle"><h2>🤝 미팅을 완료했어요!</h2><p>미팅 직후 파트너가 가장 먼저 챙기면 좋은 내용</p></div>
+    </div>
+
+    <details><summary><span class="q">Q</span><span class="qt">미팅을 완료했어요. 이제 다음으로 뭘 하면 될까요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>미팅에서 논의된 내용을 바탕으로 <strong>최종 개발 방식·업무 범위·견적(제안)</strong>을 정리해 클라이언트에게 전달해 주세요.</p>
+        <p>한 번의 미팅으로 모든 사항이 정리되는 경우도 있지만, 상황에 따라 여러 번 논의가 필요할 수도 있어요. 추가 협의가 필요하면 미팅 전 공유된 클라이언트 연락처로 자유롭게 소통하셔도 됩니다. 필요에 따라 2차 미팅도 가능합니다!</p>
+        <div class="pin">📌 새롭게 변경되거나 조율된 사항이 있다면 담당 프로세스 매니저에게 알려 주세요. 매니저 정보는 미팅 안내 시 발송된 카카오 알림톡·이메일에서 확인하실 수 있습니다.</div>
+        <div class="tip">💡 계약 체결 전까지는 사전 미팅 단계인 점 참고 부탁드립니다.</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">견적서·제안서는 언제까지 보내야 하나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>정해진 기한은 없지만, 클라이언트의 의사결정 속도에 큰 영향을 주기 때문에 <strong>가능한 한 빠르게</strong> 전달해 주시는 것이 좋아요.</p>
+        <p>바로 확정이 어렵더라도 "언제까지 견적 정리해 드리겠다"라는 예상 일정만 먼저 안내해 두시면 클라이언트와의 신뢰 형성에 도움이 됩니다.</p>
+        <div class="pin">📌 자료 전달·회신이 지연될 것 같다면 담당 프로세스 매니저에게 미리 공유해 주세요.</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">클라이언트에게 자료를 보내거나 받기로 했는데 어떻게 하나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>미팅 전 공유된 연락처·이메일 또는 미팅 중 합의한 채널로 직접 주고받으시면 됩니다. 자료 수령·전달 채널을 미리 정해두시는 것을 권장드려요.</p>
+        <p>추가 협의가 필요한 경우에도 클라이언트와 직접 자유롭게 소통하셔도 괜찮습니다!</p>
+        <div class="pin">📌 클라이언트 정보는 발송된 카카오 알림톡과 이메일에서 확인하실 수 있습니다.</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">견적을 어떻게 제시하면 클라이언트와 잘 조율될까요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>예산보다 견적이 높게 느껴질 때 클라이언트가 이탈하지 않도록, 아래 방식으로 제안해 보시길 권장드립니다.</p>
+        <p><strong>1. MVP 견적과 전체 개발 견적을 나눠서 제시하기</strong></p>
+        <ul>
+          <li>핵심 기능만 구현하는 MVP 버전과 전체 기능 완성형 버전, 두 가지 견적을 함께 제시해 비교할 수 있게 해 주세요.</li>
+          <li>이번 계약에서는 MVP를 우선 개발하고, 후속 개발을 추후 단계로 나누는 방식도 제안 가능합니다.</li>
+        </ul>
+        <p><strong>2. 견적 상승 요인을 설명하고 대안을 함께 제시하기</strong></p>
+        <ul>
+          <li>솔루션 도입: 직접 개발 대신 외부 서비스(API·템플릿 등) 활용</li>
+          <li>기능 조정: 일부 기능을 단순화하거나 후순위로 조정</li>
+          <li>리소스 절감: 디자인·문서 작성 등 부수 작업 최소화</li>
+        </ul>
+        <div class="pin">📌 기능별 견적 구성을 투명하게 보여주면 클라이언트가 조율 가능한 범위를 이해하기 쉬워지고, 계약 성사율도 높아집니다.</div>
+        <div class="pin">📌 기획이 완료되지 않았거나 클라이언트가 내용 공개를 꺼려 업무 범위 파악이 어려운 경우, 실제 업무 범위가 <strong>지원 시 확인한 내용보다 많을 수 있습니다.</strong> 합리적이라 생각하는 금액·기간을 제시하고 그 이유를 함께 설명해 주세요. 재견적이 필요하면 언제까지 견적서를 전달할 수 있는지 알려주시면 됩니다.</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">계약 전 업무 범위는 어떻게 협의하나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>계약 전 업무 범위·구현 기능·최종 산출물을 명확히 합의해 두면, 계약 후 오해나 추가 요청으로 인한 분쟁을 크게 줄일 수 있어요.</p>
+        <div class="pin">📌 주요 합의 항목
+          <ul style="margin-top:8px;margin-bottom:0">
+            <li><strong>기능 목록</strong>: 어떤 기능을 어느 수준까지 (예: 로그인 시 SNS 연동 포함 여부)</li>
+            <li><strong>디자인 포함 여부</strong>: 디자인 작업 포함 / 클라이언트 별도 제공 여부</li>
+            <li><strong>백엔드·API 여부</strong>: API 연동·서버 구축 포함 여부</li>
+            <li><strong>납품물 형태</strong>: 소스코드·배포 파일·산출 문서 등 제출 범위</li>
+            <li><strong>검수 기준 및 완료 정의</strong>: 어떤 상태를 '업무 완료'로 볼지 합의</li>
+          </ul>
+        </div>
+        <div class="tip">💡 업무 범위 구체화는 담당 프로세스 매니저가 체크리스트와 계약서 작성을 통해 함께 도와드립니다. 도움이 필요하시면 언제든 편하게 연락 주세요!</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">미팅을 해봤는데 이 프로젝트는 진행이 어려울 것 같아요</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>일정·기술 범위·예산 등의 이유로 참여가 어렵다고 판단되시면, <strong>가능한 한 빨리</strong> 담당 프로세스 매니저에게 진행 불가 의사를 알려 주세요.</p>
+        <p>클라이언트가 다른 파트너와의 일정을 조율하거나 대안을 찾는 데 도움이 됩니다. 무리한 수락보다, 솔직하고 빠른 회신이 파트너 평판에도 더 좋습니다.</p>
+        <div class="pin">📌 조건 일부만 맞지 않는 상황이라면, 바로 포기하기보다 업무 범위·견적을 재조율해 제안하는 방법도 고려해 보세요.</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">클라이언트가 '계약 진행하기'를 눌렀다고 해요. 다음은 뭔가요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>클라이언트가 계약 의사를 밝히면, 담당 프로세스 매니저가 확인 후 <strong>계약 안내 및 계약서 작성</strong>을 위해 파트너님께 연락드립니다.</p>
+        <p>이후 카카오톡 계약 단체방에서 클라이언트·위시켓·파트너가 함께 계약 절차를 진행하게 됩니다. 자세한 절차는 아래 <strong>2. 계약을 진행할게요!</strong> 섹션을 참고해 주세요.</p>
+      </div></div>
+    </details>
+  </section>
+
+  <!-- SECTION 2 -->
+  <section id="s2">
+    <div class="shead">
+      <div class="snum">2</div>
+      <div class="stitle"><h2>📝 계약을 진행할게요!</h2><p>계약 절차와 위시켓의 역할, 파트너가 챙길 점</p></div>
+    </div>
+
+    <details><summary><span class="q">Q</span><span class="qt">위시켓 계약 방식은 어떻게 되나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <div class="pin">📌 위시켓 안심계약으로 안전하게 계약할 수 있습니다.</div>
+        <ul>
+          <li>미팅 시 협의된 내용을 토대로 위시켓에서 계약서를 작성해 드립니다.</li>
+          <li>모든 계약 과정은 온라인으로 진행되며, 위시켓 플랫폼에 계약 기록이 남아 파트너님도 더욱 안전하게 대금을 보호받을 수 있습니다.</li>
+        </ul>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">계약 진행 절차는 어떻게 되나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>모든 계약 과정은 위시켓 플랫폼 내에서 온라인으로 이루어집니다.</p>
+        <ul>
+          <li><strong>1. 계약 의사 확인</strong> — 클라이언트의 '계약 진행하기' 또는 파트너의 진행 의사 전달로 시작됩니다.</li>
+          <li><strong>2. 계약 단체방 개설</strong> — 담당 프로세스 매니저가 카카오톡 단체방에 클라이언트와 파트너를 초대합니다.</li>
+          <li><strong>3. 체크리스트 안내 및 작성</strong> — 협의된 과업 범위·일정·금액 등을 확인하는 계약 체크리스트가 공유됩니다.</li>
+          <li><strong>4. 계약서 작성·업로드</strong> — 체크리스트에 기반해 매니저가 계약서를 작성·업로드합니다.</li>
+          <li><strong>5. 계약서 날인</strong> — 클라이언트·위시켓·파트너 모두 내용에 동의하면 간편 날인·서명·도장 중 원하는 방법으로 날인합니다.</li>
+          <li><strong>6. 계약 체결</strong> — 세 당사자 날인이 완료되면 계약이 체결됩니다. 계약서·협의 이력은 위시켓 사이트에서 언제든 확인 가능합니다.</li>
+        </ul>
+        <div class="tip">💡 계약 체결까지는 계약 의사 전달 후 평균 약 1~3일이 소요됩니다. 상황에 따라 더 걸릴 수 있으니 파트너님도 체크리스트 회신을 빠르게 해 주시면 좋습니다.</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">체크리스트는 뭔가요? 파트너는 뭘 하면 되나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>체크리스트란, 프로젝트 진행 중 업무 내역에 대한 의견 차이를 최소화하기 위해 작성하는 문서입니다. 담당 프로세스 매니저가 계약 진행 시 카카오톡으로 안내드립니다.</p>
+        <div class="pin">📌 작성 순서
+          <ul style="margin-top:8px;margin-bottom:0">
+            <li>1. 위시켓이 기본 내용 기재 후 체크리스트 공유</li>
+            <li>2. <strong>파트너가 공유된 체크리스트를 검토하고 계약 내용(과업 범위·일정·산출물 등)에 대한 답변을 기재 후 공유</strong></li>
+            <li>3. 클라이언트가 최종 검토 및 답변 기재 후 공유</li>
+            <li>4. 최종 체크리스트 내용을 반영해 위시켓이 계약서 작성</li>
+          </ul>
+        </div>
+        <p>파트너님은 <strong>2단계에서 실제 구현 범위와 일정을 정확히 기재</strong>해 주시는 것이 핵심입니다. 여기서 명확히 적을수록 계약 후 분쟁이 줄어듭니다.</p>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">에스크로 대금보호시스템이 파트너에게 어떤 점이 좋나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>📌 에스크로 대금보호시스템은 <strong>클라이언트가 프로젝트 시작 전에 대금을 위시켓에 미리 예치</strong>하고, 프로젝트가 완료되면 파트너에게 지급하는 방식입니다. 파트너 입장에서는 <strong>대금 미지급·먹튀 위험 없이</strong> 안심하고 작업에 착수할 수 있습니다.</p>
+        <ul>
+          <li><strong>1. 착수 전 대금 예치</strong> — 클라이언트가 위시켓 대금보호계좌에 대금을 입금하면, 파트너가 업무에 착수합니다.</li>
+          <li><strong>2. 산출물 전달</strong> — 파트너가 작업 결과물을 전달하고, 클라이언트가 합의한 기준대로 검수합니다.</li>
+          <li><strong>3. 대금 지급</strong> — 클라이언트가 검수 후 지급을 승인하면 위시켓이 파트너에게 대금을 지급합니다.</li>
+        </ul>
+        <div class="tip">💡 예치가 확인되기 전에는 착수하지 않으셔도 됩니다. 결제 예정일까지 예치가 되지 않으면 담당 매니저에게 확인을 요청해 주세요.</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">계약서에는 어떤 내용이 포함되나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>위시켓 회원 간 서비스 계약서의 주요 조항은 다음과 같습니다.</p>
+        <p>계약 기간 · 대금 결제 및 지급 · 대금 환불 · 업무 내역 · 지식재산권 · 비밀유지 · 하자보수 · 지체상금 · 계약 해제·해지 · 손해배상 · 분쟁 해결 등</p>
+        <div class="tip">💡 위시켓 표준 계약서는 법무법인의 법률 검토를 거쳐 안전하게 작성되었습니다. 계약 조건·조항을 미리 확인하고 싶으시면 담당 프로세스 매니저에게 요청해 주세요.</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">하자보수 의무는 어디까지인가요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>네, 위시켓 표준 계약서에는 하자보수 조항이 기본 포함되어 있어, 파트너님께 하자보수 의무가 발생합니다.</p>
+        <div class="pin">📌 기본사항 — 하자보수 기간은 통상 계약 기간의 2배로 안내드리며, 양측 협의로 조정 가능합니다.</div>
+        <div class="pin">📌 유의사항
+          <ul style="margin-top:8px;margin-bottom:0">
+            <li>기능 추가·변경 요청은 하자보수에 해당하지 않으며, 오직 <strong>계약 범위 내의 오류 수정</strong>에만 적용됩니다.</li>
+            <li>클라이언트 또는 제3자가 소스코드를 변경한 이후 발생한 문제는 하자보수 대상에서 제외됩니다.</li>
+            <li>유지보수는 본 계약과 별개이며, 별도 계약이 필요합니다. 지속 운영 관리 요청이 오면 별도 유지보수 계약으로 논의하실 수 있습니다.</li>
+          </ul>
+        </div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">신원 인증은 무엇인가요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>프로젝트 계약을 위해 신원 인증 서류 등록이 필요합니다. 신원 인증 서류는 계약서 작성 시 이용됩니다.</p>
+        <ul>
+          <li>신원 인증에는 최대 24시간이 소요됩니다.</li>
+          <li>서류에 문제가 있을 경우 위시켓 팀에서 이메일로 연락드립니다.</li>
+          <li>인증이 완료되면 계약을 체결할 수 있으며, 완료 여부는 문자메시지와 이메일로 안내드립니다.</li>
+        </ul>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">계약 시 위시켓의 역할은 무엇인가요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <ul>
+          <li>대금보호시스템(에스크로)을 통해 파트너가 안전하게 대금을 받을 수 있도록 돕습니다.</li>
+          <li>계약서 작성, 세금계산서 발행 등 계약 시 필요한 서류 작업을 대행합니다.</li>
+          <li>프로젝트 시작 후 주기적으로 진행 상황을 확인하는 상담 연락을 드립니다.</li>
+          <li>진행 도중 문제 발생 시, 안심중재솔루션을 통해 원만하게 분쟁이 해결되도록 돕습니다.</li>
+        </ul>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">계약이 체결된 이후에는 어떻게 되나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>계약 체결 후에는 프로젝트 진행을 도와드릴 <strong>프로젝트 성공 매니저</strong>가 배정됩니다. 진행 상황을 주기적으로 체크하며 프로젝트가 성공적으로 마무리될 수 있도록 확인해 드리고, 예기치 못한 상황 발생 시 양측 의견 조율도 도와드립니다.</p>
+        <div class="tip">💡 프로젝트 진행 중 이슈가 있다면 <a class="link" href="mailto:project_success@wishket.com">project_success@wishket.com</a>으로 문의 주세요!</div>
+      </div></div>
+    </details>
+  </section>
+
+  <!-- SECTION 3 -->
+  <section id="s3">
+    <div class="shead">
+      <div class="snum">3</div>
+      <div class="stitle"><h2>💼 대금은 언제·어떻게 받나요?</h2><p>대금 수령 시점, 분할 지급, 파트너 이용요금</p></div>
+    </div>
+
+    <details><summary><span class="q">Q</span><span class="qt">대금은 언제, 어떻게 받게 되나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>진행하는 계약 형태에 따라 다르므로 아래 내용을 참고해 주세요.</p>
+        <div class="pin">📌 위시켓 안심계약(삼자 계약)
+          <ul style="margin-top:8px;margin-bottom:0">
+            <li>클라이언트·파트너·위시켓이 계약 당사자로 참여하는 삼자 간 계약입니다.</li>
+            <li>계약 체결 후 클라이언트가 위시켓 대금보호계좌에 대금을 예치하면 파트너가 업무에 착수합니다.</li>
+            <li>업무가 완료되면 자체 검수 후, [프로젝트 계약 관리] 하단의 <strong>[프로젝트 검수 요청] 버튼</strong>을 눌러 주세요.</li>
+            <li>클라이언트가 검수를 완료하고 대금 지급을 승인하면, <strong>영업일 기준 24시간 이내</strong>에 파트너님께 대금이 지급됩니다.</li>
+            <li>분할 지급의 경우, 각 차수에 맞춰 동일한 방식으로 진행됩니다.</li>
+          </ul>
+        </div>
+        <div class="pin">📌 양자 계약 — 클라이언트·파트너 간 직접 계약 방식으로, 미팅 시 합의한 날짜에 클라이언트가 파트너에게 직접 대금을 지급합니다.</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">대금 분할 지급도 가능한가요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>네, 가능합니다. 대금보호시스템 아래 산출물 기준으로 업무 범위를 분할하여 지급받을 수 있어요. 분할 비율·시점은 계약 시 클라이언트·매니저와 함께 협의해 정합니다.</p>
+        <p>단, 파트너가 프로젝트를 완료하기 전에 각 차수 대금이 위시켓 대금보호 계좌에 예치되어 있어야 합니다.</p>
+        <div class="pin">📌 분할 지급 예시)
+          <ul style="margin-top:8px;margin-bottom:0">
+            <li>1차 대금 예치 → 1차 과업 시작 → 1차 검수 완료 → 1차 대금 지급</li>
+            <li>2차 대금 예치 → 2차 과업 시작 → 2차 검수 완료 → 2차 대금 지급</li>
+          </ul>
+        </div>
+        <div class="tip">💡 과업 단계 및 지급 시점은 계약서에 명시되며, 매니저가 함께 조율을 도와드립니다.</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">선급금(착수금) 형태로도 진행할 수 있나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>위시켓 대금보호시스템 정책에 따라, 원칙적으로 <strong>선급금(착수금)은 지급되지 않습니다.</strong></p>
+        <p>대신 결과물을 바탕으로 <strong>마일스톤 단위로 나눠 중도금/잔금 형태로 분할 지급</strong>하는 방식은 가능합니다. 착수금 지급이나, 결과물에 비해 이른 시기에 높은 비율의 대금이 지급되는 구조는 대금보호시스템상 불가합니다.</p>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">계약 시 이용요금(수수료)은 어떻게 되나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>계약 방식·금액, 그리고 파트너님의 신원 및 등급에 따라 이용요금과 실지급 금액이 달라집니다.</p>
+        <div class="pin">📌 외주(도급) 프로젝트
+          <ul style="margin-top:8px;margin-bottom:0">
+            <li>500만 원 <strong>이상</strong> 프로젝트: 이용요금 <strong>20%</strong></li>
+            <li>500만 원 <strong>미만</strong> 프로젝트: 이용요금 <strong>25%</strong></li>
+            <li>파트너 등급이 <strong>PRO 또는 PRIME</strong>인 경우, 금액과 상관없이 이용요금 <strong>20%</strong></li>
+          </ul>
+        </div>
+        <div class="pin">📌 신원별 실지급 금액
+          <ul style="margin-top:8px;margin-bottom:0">
+            <li><strong>법인/개인 사업자</strong>: 계약 대금(부가세 별도)에서 이용요금을 차감한 후, 부가가치세 10%를 가산한 금액</li>
+            <li><strong>개인/팀</strong>: 계약 대금(부가세 별도)에서 이용요금을 차감한 후, 원천징수세 3.3%를 차감한 금액</li>
+          </ul>
+        </div>
+        <p>이용요금은 프로젝트를 <strong>실제로 진행하는 경우에만</strong> 발생하며, 계약 전까지는 발생하지 않습니다. 계약 신원에 따라 실지급 금액이 달라지니 지급 금액 안내를 꼭 확인해 주세요.</p>
+        <div class="tip">💡 이용요금 상세는 위시켓 <a class="link" href="https://support.wishket.com/customer-support/price/" target="_blank" rel="noopener">이용요금 안내 페이지</a>를 참고해 주세요.</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">세금계산서·정산은 어떻게 처리되나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>위시켓 안심계약(삼자 계약)에서는 계약서 작성과 세금계산서 발행 등 서류 작업을 위시켓이 대행합니다.</p>
+      </div></div>
+    </details>
+  </section>
+
+  <!-- SECTION 4 -->
+  <section id="s4">
+    <div class="shead">
+      <div class="snum">4</div>
+      <div class="stitle"><h2>✨ 이런 상황도 있어요!</h2><p>파트너가 자주 마주치는 예외 상황</p></div>
+    </div>
+
+    <details><summary><span class="q">Q</span><span class="qt">예정된 미팅을 진행하지 못했어요. 어떻게 해야 하나요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>예정된 일정에 미팅을 못 하셨다면 클라이언트와 일정을 재조율하거나, 담당 프로세스 매니저에게 상황을 알려 주세요. 빠르게 재진행될 수 있도록 도와드립니다.</p>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">클라이언트가 금액·범위 재협의를 요청해요</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>금액·업무 범위는 추가 협의로 조정되는 경우가 많습니다. 조정 가능한 범위와 반드시 유지해야 할 항목(공수·핵심 기능)을 정리해 클라이언트와 논의해 보세요.</p>
+        <p>조율이 어렵거나 중간 조정이 필요하시면 담당 프로세스 매니저에게 요청해 주세요.</p>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">공공기관/대기업이라 클라이언트 자체 계약서를 써야 한다고 해요</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>일부 기관·기업은 내부 지침에 따라 자체 계약서 양식을 사용해야 하는 경우가 있습니다. 이 경우 위시켓은 다음 기준으로 안내드립니다.</p>
+        <div class="pin">📌 위시켓 표준 계약서 사용 권장 — 표준 계약서는 다수 외주 계약 사례와 법무법인 검토를 거쳐 신뢰성·법적 안정성을 확보했고, 대금보호시스템(에스크로)과 연동되어 파트너·클라이언트 모두를 보호합니다.</div>
+        <div class="pin">📌 자체 계약서를 꼭 써야 하는 경우 — 담당 프로세스 매니저에게 먼저 상담을 요청해 주세요. 위시켓이 계약서를 검토해 하자보수·지식재산권·대금 지급 조건 등 파트너 보호를 위한 보완사항을 안내드리고, 필요 시 체크리스트·과업지시서 첨부 등으로 안정성을 확보하는 방안을 함께 제안드립니다.</div>
+      </div></div>
+    </details>
+
+    <details><summary><span class="q">Q</span><span class="qt">보증보험(이행보증보험)이 무엇인가요?</span><span class="chev">▼</span></summary>
+      <div class="answer-wrap"><div class="answer">
+        <p>이행보증보험이란 매매·고용·도급 등의 계약에서 채무불이행으로 인해 채권자가 입게 되는 손해를 보전하는 보험입니다.</p>
+        <p>보증보험 가입이 필요한 지원사업 프로젝트이거나 클라이언트가 요청할 경우, 내부 검토를 거쳐 <strong>보증보험 가입 후 계약이 체결</strong>됩니다. 계약 시 담당 매니저가 자세한 가입 절차를 안내드립니다.</p>
+      </div></div>
+    </details>
+  </section>
+
+  <!-- SECTION 5 -->
+  <section id="s5">
+    <div class="shead">
+      <div class="snum">5</div>
+      <div class="stitle"><h2>➡️ 바로 찾기</h2><p>자주 찾는 메뉴로 바로 이동</p></div>
+    </div>
+    <div class="quick">
+      <a class="qcard c1" href="https://www.wishket.com/accounts/settings/verify_identity/" target="_blank" rel="noopener">
+        <span class="qic">🪪</span><span class="qtxt"><b>신원 인증 하러 가기</b><span>계약 전 서류 등록</span></span>
+      </a>
+      <a class="qcard c2" href="https://support.wishket.com/customer-support/price/" target="_blank" rel="noopener">
+        <span class="qic">💰</span><span class="qtxt"><b>파트너 이용요금 안내</b><span>수수료·정산 정책</span></span>
+      </a>
+      <a class="qcard c3" href="tel:0269254849">
+        <span class="qic">📞</span><span class="qtxt"><b>고객센터 전화</b><span>02-6925-4849</span></span>
+      </a>
+      <a class="qcard c4" href="mailto:help@wishket.com">
+        <span class="qic">✉️</span><span class="qtxt"><b>이메일 문의</b><span>help@wishket.com</span></span>
+      </a>
+    </div>
+    <div class="tip" style="margin-top:14px; padding:12px 15px; border-radius:11px; background:var(--tip-bg); border:1px solid var(--tip-bd); color:var(--tip-tx)">💡 미팅 후 과정을 모두 살펴보았습니다. 찾으시는 내용이 없다면 위시켓 고객센터(02-6925-4849)로 편하게 연락 주시기 바랍니다. 감사합니다. 😊</div>
+  </section>
+
+  <!-- CONTACT CTA -->
+  <div class="cta reveal">
+    <div class="cta-txt">
+      <h3>더 궁금한 점이 있으신가요? 🙌</h3>
+      <p>위시켓 파트너 지원팀이 계약·대금·진행 전 과정을 도와드립니다.</p>
+    </div>
+    <div class="cta-btns">
+      <a class="btn btn-primary" href="tel:0269254849">📞 02-6925-4849</a>
+      <a class="btn btn-ghost" href="mailto:help@wishket.com">✉️ 이메일 문의</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="big">위시켓 · Wishket</div>
+    <div><a href="https://www.wishket.com" target="_blank" rel="noopener">www.wishket.com</a> &nbsp;|&nbsp; 고객센터 02-6925-4849 &nbsp;|&nbsp; help@wishket.com</div>
+  </footer>
+</div>
+
+<script>
+  // ----- theme -----
+  const root = document.documentElement, themeBtn = document.getElementById('themeBtn');
+  const saved = localStorage.getItem('wk-theme');
+  const prefDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  function setTheme(t){ root.setAttribute('data-theme', t); themeBtn.textContent = t==='dark'?'☀️':'🌙'; localStorage.setItem('wk-theme', t); }
+  setTheme(saved || (prefDark?'dark':'light'));
+  themeBtn.addEventListener('click', ()=> setTheme(root.getAttribute('data-theme')==='dark'?'light':'dark'));
+
+  // ----- scroll progress -----
+  const bar = document.getElementById('progress');
+  const onScroll = ()=>{ const h=document.documentElement; const p=h.scrollTop/(h.scrollHeight-h.clientHeight); bar.style.width=(p*100)+'%'; };
+  document.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // ----- smooth accordion open/close -----
+  document.querySelectorAll('details').forEach(d=>{
+    const sum = d.querySelector('summary');
+    const wrap = d.querySelector('.answer-wrap');
+    sum.addEventListener('click', e=>{
+      e.preventDefault();
+      if(d.classList.contains('closing')) return; // ignore clicks mid-close
+      if(d.open){
+        // animate close: keep [open] but collapse grid, remove [open] after transition
+        d.classList.add('closing');
+        wrap.addEventListener('transitionend', function te(){
+          d.open=false; d.classList.remove('closing');
+        }, {once:true});
+      } else {
+        d.open=true; // opening animates 0fr -> 1fr via CSS
+      }
+    });
+  });
+
+  // ----- scrollspy nav -----
+  const links = Array.from(document.querySelectorAll('.nav a'));
+  const map = {}; links.forEach(a=> map[a.getAttribute('href').slice(1)] = a);
+  const spy = new IntersectionObserver(entries=>{
+    entries.forEach(en=>{ if(en.isIntersecting){ links.forEach(l=>l.classList.remove('active')); map[en.target.id]?.classList.add('active'); } });
+  }, {rootMargin:'-45% 0px -50% 0px', threshold:0});
+  document.querySelectorAll('section').forEach(s=> spy.observe(s));
+  links.forEach(a=> a.addEventListener('click', ()=>{ links.forEach(l=>l.classList.remove('active')); a.classList.add('active'); }));
+
+  // ----- search -----
+  const input=document.getElementById('q'), clearBtn=document.getElementById('clearBtn');
+  const items=Array.from(document.querySelectorAll('details'));
+  const sections=Array.from(document.querySelectorAll('section'));
+  const nav=document.getElementById('nav');
+  const noresult=document.getElementById('noresult');
+  function runSearch(){
+    const term=input.value.trim().toLowerCase();
+    clearBtn.classList.toggle('show', term!=='');
+    let anyVisible=false;
+    items.forEach(d=>{
+      const match = term==='' || d.textContent.toLowerCase().includes(term);
+      d.style.display = match?'':'none';
+      d.open = (match && term!=='');
+      if(match) anyVisible=true;
+    });
+    sections.forEach(sec=>{
+      if(term===''){ sec.style.display=''; return; }
+      const hasDetails=sec.querySelector('details');
+      const visible=Array.from(sec.querySelectorAll('details')).some(d=>d.style.display!=='none');
+      sec.style.display=(hasDetails&&visible)?'':'none';
+    });
+    nav.style.display = term===''?'':'none';
+    anyVisible = term==='' ? true : items.some(d=>d.style.display!=='none');
+    noresult.style.display=(term!==''&&!anyVisible)?'block':'none';
+  }
+  input.addEventListener('input', runSearch);
+  clearBtn.addEventListener('click', ()=>{ input.value=''; runSearch(); input.focus(); });
+</script>
+</body>
+</html>
